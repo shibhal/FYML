@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💗</title>
+
+<link rel="manifest" href="manifest.json">
+
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #c6e2ff, #daf0ff);
+    font-family: 'Courier New', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+  }
+
+  .card {
+    width: 94%;
+    max-width: 380px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 26px;
+    padding: 20px;
+    box-shadow: 0 15px 30px rgba(5, 59, 83, 0.4);
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 20px;
+    color: #45b6fe;
+    margin-bottom: 6px;
+  }
+
+  p {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  .mood-photo {
+    width: 100%;
+    margin: 12px 0;
+    border-radius: 18px;
+    border: 3px solid #8fd3fe;
+    box-shadow: 0 8px 20px rgba(255,182,193,0.4);
+  
+  }
+
+  .caption {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 10px;
+  }
+
+  .buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  button {
+    background: #6ac5fe;
+    color: rgb(14, 70, 173);
+    border: none;
+    padding: 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  button:active {
+    transform: scale(0.96);
+  }
+
+  .message-box {
+    margin-top: 14px;
+    background: #f0f8ff;
+    border-radius: 18px;
+    padding: 14px;
+    font-size: 13px;
+    color: #444;
+    display: none;
+    animation: fadeIn 0.8s ease;
+  }
+
+  #lyricsBox {
+    font-style: italic;
+    color: #6fc5ff;
+    margin-top: 10px;
+    display: none;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Floating hearts */
+  .pixel {
+    position: absolute;
+    font-size: 18px;
+    animation: float 6s linear infinite;
+    opacity: 0.9;
+  }
+
+  @keyframes float {
+    from { transform: translateY(100vh); opacity: 0; }
+    20% { opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+<div class="card">
+  <h1>Hi my love 💗</h1>
+  <p>
+    I made this for you.<br>
+    For every feeling, every mood,<br>
+    and every version of you 
+  </p>
+
+  <img src="uss.jpg" alt="Us together 💗" class="mood-photo" id="moodPhoto">
+  <div class="caption" id="moodCaption">Us — my favorite place to exist 🌷</div>
+
+  <div class="buttons">
+    <button onclick="showMood('miss')">When you miss me</button>
+    <button onclick="showMood('sad')">When you're sad</button>
+    <button onclick="showMood('happy')">When you're happy</button>
+    <button onclick="showMood('sick')">When you're sick</button>
+    <button onclick="showMood('sleep')">Can't sleep</button>
+    <button onclick="showMood('anxiety')">Anxiety</button>
+    <button onclick="showMood('overthinking')">Overthinking</button>
+    <button onclick="showMood('period')">Period days</button>
+    <button onclick="showMood('bad')">Bad days</button>
+    <button onclick="showMood('love')">Just because 💕</button>
+  </div>
+
+  <div class="message-box" id="messageBox"></div>
+
+  <button style="margin-top:12px;" onclick="toggleMusic()">🎧 Play our song</button>
+  <audio id="song">
+    <source src="love.mp3.mp3" type="audio/mpeg">
+  </audio>
+  <div class="message-box" id="lyricsBox"></div>
+</div>
+
+<script>
+/* PERSONAL MESSAGES AND PHOTOS */
+const moods = {
+  miss: { text: "I miss you so much 💌", img: "miss.jpg.jpg", caption: "I miss you most, love. Even when we’re apart, you’re always in my heart. See me anytime. I love you!" },
+  sad: { text: "It's okay to feel sad sometimes 💗", img: "sad.jpg.jpg", caption: "I know things feel heavy right now, but I’m here for you. Lean on me, love. You don’t have to carry it alone. I love youu 🌷" },
+  happy: { text: "Your smile brightens my day 😄", img: "happy.jpg.jpg", caption: "Seeing you happy makes my whole world brighter. Your smile is my favorite thing in the universe. Ang ganda mo palagi, mahal! 💕" },
+  sick: { text: "Get well soon ❤️", img: "sick.jpg.jpg", caption: "I wish I could take care of you right now. Rest up, drink lots of water, and remember I’m sending you all my love and healing energy. Tight hugs for my baby girl! 🌸" },
+  sleep: { text: "Sweet dreams 😴", img: "sleep.jpg.jpg", caption: "Close your eyes and imagine me holding you. Let my love be the lullaby that helps you drift into sweet dreams. Wait for the right time when I can hug you every night. I love youu! 🌙" },
+  anxiety: { text: "Take a deep breath 🌿", img: "anxiety.jpg.jpg", caption: "My love, breathe with me. Imagine me holding you close, whispering that everything will be okay. You are safe, and I'm always here for you. I love you! " },
+  overthinking: { text: "Everything will be okay 💌", img: "overthinking.jpg.jpg", caption: "My love, I need you to know this with all your heart. I am here, I am yours, and my feelings for you are steady and true. Even if I sometimes get quiet or distracted, it never means I love you less. You are my safe place, my favorite person, and the one I want to keep choosing every single day. Please don’t doubt how much you mean to me - you are my everything. I love you, mahal 💕" },
+  period: { text: "Sending warm hugs 🤗", img: "period.jpg.jpg", caption: "I know you’re not feeling good. Rest, wrap yourself in comfort, and let me remind you how beautiful and strong you are. I wish I could be there to cuddle you right now. Let me take away the pain. I love you! 🌷" },
+  bad: { text: "Bad days pass 💗", img: "bad.jpg.jpg", caption: "I’m sorry today has been hard on you, my love. I wish I could wrap you in my arms right now and take away all the heaviness. Please remember that you are stronger than any bad day, and I’ll always be here to remind you how amazing you are. Tomorrow will be kinder, but now, I just want you to feel my love surrounding you. I love you, gorgeous! 🌸" },
+  love: { text: "Just because I love you 😘", img: "love.jpg.jpg", caption: "No reason, just wanted to remind you that you’re the best part of my life. I love you always, hon! 💕" }
+};
+
+function showMood(type){
+  const box = document.getElementById("messageBox");
+  const photo = document.getElementById("moodPhoto");
+  const caption = document.getElementById("moodCaption");
+
+  box.innerText = moods[type].text;
+  box.style.display = "block";
+
+  photo.src = moods[type].img;
+  photo.style.display = "block";
+  caption.innerText = moods[type].caption;
+}
+
+/* LYRICS */
+const lyrics = [
+  { time: 0, text: "Japanese Denim 🎵" },
+  { time: 9, text: "I don't stand in line, I don't pay for clubs, fuck that, yeah" },
+  { time: 16, text: "But I wait for you" },
+  { time: 20, text: "I don't like to drink, I don't like to think, fuck that, ooh" },
+  { time: 27, text: "But I ponder you, oh" },
+  { time: 32, text: "I'm bending it over" },
+  { time: 35, text: "You're my four leaf clover" },
+  { time: 37, text: "I'm so in love, so in love" },
+  { time: 43, text: "There's no one above up above" },
+  { time: 49, text: "Forever's a long time, yes" },
+  { time: 55, text: "My blue jeans" },
+  { time: 64, text: "Will last me all" },
+  { time: 70, text: "My life, ohh yes" },
+  { time: 78, text: "So should we" },
+  { time: 87, text: "I'm spending all, yeah" },
+  { time: 92, text: "This time, ohh" },
+  { time: 101, text: "Met you at the shop, sun was gettin' hot, I'm lonely, yeah" },
+  { time: 108, text: "I'm in the city on my own" },
+  { time: 113, text: "Never would've thought you'd be the one, I got a homie" },
+  { time: 119, text: "But that's the way it goes" },
+  { time: 124, text: "WI'm reaching Nirvana" },
+  { time: 128, text: "Goodbye sweet Rwanda" },
+  { time: 130, text: "High school was never for me, yeah" },
+  { time: 136, text: "I say let it be, let it be" },
+  { time: 141, text: "Forever's a long time, yeah" },
+  { time: 148, text: "My blue jeans" },
+  { time: 157, text: "Will last me all" },
+  { time: 172, text: "So should we" },
+  { time: 180, text: "I'm spending all" },
+  { time: 186, text: "This time" },
+  { time: 193, text: "You don't even know me" },
+  { time: 200, text: "You don't even know me, yes" },
+  { time: 206, text: "I'm hanging from the tree" },
+  { time: 219, text: "Ah-Ah-Ah-Ah" }
+];
+
+const song = document.getElementById("song");
+const lyricsBox = document.getElementById("lyricsBox");
+let lyricIndex = 0;
+
+function toggleMusic() {
+  if(song.paused){
+    song.play();
+    lyricIndex = 0;
+    lyricsBox.style.display = "block";
+  }else{
+    song.pause();
+  }
+}
+
+song.addEventListener("timeupdate", ()=>{
+  if(lyricIndex < lyrics.length && song.currentTime >= lyrics[lyricIndex].time){
+    lyricsBox.innerText = lyrics[lyricIndex].text;
+    lyricIndex++;
+  }
+});
+
+/* FLOATING HEARTS */
+setInterval(()=>{
+  const heart = document.createElement("div");
+  heart.className="pixel";
+  heart.innerText="💗💙";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(Math.random()*3+4)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),7000);
+},400);
+
+/* SERVICE WORKER FOR PWA */
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js");
+}
+</script>
+
+</body>
+</html>
